@@ -1,0 +1,16 @@
+name: movie_app
+description: Movie streaming app
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  video_player: ^2.8.6
+  chewie: ^1.8.1
+
+flutter:
+  uses-material-design: true

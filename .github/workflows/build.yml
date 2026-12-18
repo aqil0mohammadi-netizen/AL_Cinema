@@ -26,14 +26,10 @@ jobs:
           cp -r tmp_app/android ./android
           rm -rf tmp_app
 
-      - name: Allow internet access
-        run: |
-          sed -i 's/\x3capplication/\x3cuses-permission android:name="android.permission.INTERNET"\/\x3e\n    \x3capplication/' android/app/src/main/AndroidManifest.xml
-
       - run: flutter pub get
-      - run: flutter build apk --release
+      - run: flutter build apk --debug
 
       - uses: actions/upload-artifact@v4
         with:
           name: movie-app-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-debug.apk

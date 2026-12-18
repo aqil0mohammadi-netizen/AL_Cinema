@@ -28,7 +28,7 @@ jobs:
 
       - name: Allow internet access
         run: |
-          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
+          sed -i 's/\x3capplication/\x3cuses-permission android:name="android.permission.INTERNET"\/\x3e\n    \x3capplication/' android/app/src/main/AndroidManifest.xml
 
       - run: flutter pub get
       - run: flutter build apk --release
